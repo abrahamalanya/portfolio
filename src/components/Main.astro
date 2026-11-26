@@ -1,0 +1,61 @@
+﻿---
+import { Moon, Sun } from '@lucide/astro';
+---
+
+<main>
+  <button id="theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+    <Sun size={20} aria-hidden="true" />
+    <Moon size={20} aria-hidden="true" />
+    <span>Cambiar tema</span>
+  </button>
+  <section>
+    <p>Portafolio</p>
+    <h1>Hola, soy Abraham.</h1>
+    <p>Este es el comienzo de mi nuevo portafolio.</p>
+  </section>
+</main>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  button?.addEventListener('click', () => {
+    const next = getComputedStyle(document.documentElement).colorScheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+</script>
+
+<style>
+  main {
+    max-width: 70rem;
+    margin: auto;
+    padding: 2rem;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-left: auto;
+    padding: .6rem .8rem;
+    border: 1px solid var(--color-border);
+    border-radius: .5rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  section {
+    padding: 7rem 0;
+  }
+
+  section p {
+    color: var(--color-text-secondary);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin: .5rem 0;
+  }
+</style>
