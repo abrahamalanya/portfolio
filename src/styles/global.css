@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: light;
   --color-background: #f8fafc;
   --color-surface: #fff;
@@ -42,6 +42,7 @@
 }
 
 body {
+  isolation: isolate;
   margin: 0;
   background: var(--color-background);
   color: var(--color-text);
@@ -60,4 +61,28 @@ a {
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.spotlight {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spotlight {
+    display: block;
+    position: fixed;
+    top: -300px;
+    left: -300px;
+    z-index: -1;
+    width: 800px;
+    height: 800px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 23%, transparent) 0%, transparent 70%);
+    transition: transform 350ms ease-out, opacity 300ms ease;
+  }
+
+  .spotlight.is-visible {
+    opacity: 1;
+  }
 }

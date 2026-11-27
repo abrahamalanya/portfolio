@@ -1,4 +1,4 @@
-﻿---
+---
 import '../styles/global.css';
 ---
 <!doctype html>
@@ -20,5 +20,52 @@ import '../styles/global.css';
       } catch {}
     </script>
   </head>
-  <body><slot /></body>
+  <body>
+    <div class="spotlight" aria-hidden="true"></div>
+    <slot />
+  </body>
 </html>
+
+<script>
+  const spotlight = document.querySelector<HTMLElement>('.spotlight');
+  const enabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+
+  function moveSpotlight(event: PointerEvent) {
+    if (!spotlight || event.pointerType !== 'mouse') return;
+
+    x = event.clientX;
+    y = event.clientY;
+    if (frame) return;
+
+    frame = requestAnimationFrame(() => {
+      spotlight.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      spotlight.classList.add('is-visible');
+      frame = 0;
+    });
+  }
+
+  function hideSpotlight() {
+    spotlight?.classList.remove('is-visible');
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  function updateSpotlight() {
+    window.removeEventListener('pointermove', moveSpotlight);
+    document.removeEventListener('pointerleave', hideSpotlight);
+    window.removeEventListener('blur', hideSpotlight);
+    hideSpotlight();
+
+    if (enabled.matches) {
+      window.addEventListener('pointermove', moveSpotlight, { passive: true });
+      document.addEventListener('pointerleave', hideSpotlight);
+      window.addEventListener('blur', hideSpotlight);
+    }
+  }
+
+  enabled.addEventListener('change', updateSpotlight);
+  updateSpotlight();
+</script>
