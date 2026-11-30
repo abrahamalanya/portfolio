@@ -285,27 +285,52 @@ import portfolio from '../data/portfolio.json';
   @media (max-width: 768px), (max-height: 500px) {
     .portfolio {
       height: auto;
-      min-height: 100vh;
-      min-height: 100dvh;
       grid-template-columns: 1fr;
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto auto;
     }
 
     .introduction {
-      padding: 4rem 0;
+      padding: 2rem 0 0;
     }
 
     .presentation {
-      padding: clamp(1rem, 3vh, 2rem) 2rem;
+      padding: 1.25rem clamp(1.25rem, 5vw, 2rem) 0;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 10cqi, 3.25rem);
+      line-height: 1.1;
+    }
+
+    nav,
+    .contact-actions {
+      margin-top: 2rem;
+    }
+
+    nav a {
+      padding: .5rem 0;
+    }
+
+    .social-icons a,
+    .download-cv {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .social-icons {
+      gap: .5rem;
     }
 
     .content {
       overflow-y: visible;
-      padding: 0;
+      padding: 2.5rem clamp(1.25rem, 5vw, 2rem) 3rem;
     }
 
-    .content:has(> *) {
-      padding: 2rem;
+    .content :global(#experiencia) {
+      margin-top: 2.5rem;
     }
   }
 </style>
