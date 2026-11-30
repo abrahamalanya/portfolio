@@ -9,8 +9,7 @@
     },
     "navegacion": [
       { "titulo": "Sobre mí", "destino": "#sobre-mi" },
-      { "titulo": "Experiencia", "destino": "#experiencia" },
-      { "titulo": "Proyectos", "destino": "#proyectos" }
+      { "titulo": "Experiencia", "destino": "#experiencia" }
     ]
   },
   "cv": {
