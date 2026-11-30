@@ -13,6 +13,31 @@
       { "titulo": "Proyectos", "destino": "#proyectos" }
     ]
   },
+  "cv": {
+    "celular": "+51 967474612",
+    "correo": "abrahamalanyap@gmail.com",
+    "formacion": [
+      {
+        "institucion": "I.S.T.P. Continental, Huancayo",
+        "titulo": "Computación e Informática",
+        "descripcion": "Estudios de nivel superior."
+      }
+    ],
+    "cursos": [
+      {
+        "institucion": "Universidad Continental, Huancayo",
+        "titulo": "Especialista en Desarrollo Web Profesional",
+        "anio": "2023",
+        "descripcion": "Curso de Posgrado."
+      },
+      {
+        "institucion": "Platzi, Online",
+        "titulo": "Git y Github",
+        "anio": "2021",
+        "descripcion": "Curso para dominar el versionamiento de código."
+      }
+    ]
+  },
   "experiencia": [
     {
       "periodo": "Ago. 2026 — Actualmente",

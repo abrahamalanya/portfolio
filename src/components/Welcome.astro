@@ -1,5 +1,5 @@
 ﻿---
-import { Moon, Sun } from '@lucide/astro';
+import { Download, Moon, Sun } from '@lucide/astro';
 import AboutMe from './AboutMe.astro';
 import Experience from './Experience.astro';
 import portfolio from '../data/portfolio.json';
@@ -17,19 +17,24 @@ import portfolio from '../data/portfolio.json';
       <p>{portfolio.introduccion.descripcion.map((linea, indice) => <>{indice > 0 && <br />}{linea}</>)}</p>
 
       <nav aria-label="Secciones del portafolio">
-        {portfolio.introduccion.navegacion.map((enlace) => <a href={enlace.destino}>{enlace.titulo}</a>)}
+        {portfolio.introduccion.navegacion.map((enlace, indice) => <a href={enlace.destino} aria-current={indice === 0 ? 'location' : undefined}>{enlace.titulo}</a>)}
       </nav>
 
-      <div class="social-icons" aria-label="Redes sociales">
-        <a href={portfolio.introduccion.redesSociales.github} aria-label="GitHub">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-          <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.09-1.16 3.09-1.16.62 1.55.23 2.7.12 2.98.72.79 1.15 1.8 1.15 3.03 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
-        </svg>
-        </a>
-        <a href={portfolio.introduccion.redesSociales.linkedin} aria-label="LinkedIn">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-          <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.96V9.2h2.97v9.55ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.3 10.85h-2.96V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.5V9.2h2.84v1.3h.04a3.11 3.11 0 0 1 2.8-1.54c3 0 3.56 1.97 3.56 4.53v5.26Z" />
-        </svg>
+      <div class="contact-actions">
+        <div class="social-icons" aria-label="Redes sociales">
+          <a href={portfolio.introduccion.redesSociales.github} aria-label="GitHub" data-tooltip="GitHub" target="_blank">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.09-1.16 3.09-1.16.62 1.55.23 2.7.12 2.98.72.79 1.15 1.8 1.15 3.03 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
+          </svg>
+          </a>
+          <a href={portfolio.introduccion.redesSociales.linkedin} aria-label="LinkedIn" data-tooltip="LinkedIn" target="_blank">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.96V9.2h2.97v9.55ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.3 10.85h-2.96V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.5V9.2h2.84v1.3h.04a3.11 3.11 0 0 1 2.8-1.54c3 0 3.56 1.97 3.56 4.53v5.26Z" />
+          </svg>
+          </a>
+        </div>
+        <a class="download-cv" href={`${import.meta.env.BASE_URL}cv.pdf`} download="abrahamalanya_cv.pdf" aria-label="Descargar CV" data-tooltip="abrahamalanya_cv">
+          <Download size={24} aria-hidden="true" />
         </a>
       </div>
     </div>
@@ -48,15 +53,40 @@ import portfolio from '../data/portfolio.json';
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch {}
   });
+
+  const content = document.querySelector<HTMLElement>('.content');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Secciones del portafolio"] a'));
+  const sections = links.flatMap((link) => {
+    const id = link.getAttribute('href')?.slice(1);
+    const section = id ? document.getElementById(id) : null;
+    return section ? [{ link, section }] : [];
+  });
+
+  function updateActiveSection() {
+    const scrollingContent = content && getComputedStyle(content).overflowY === 'auto';
+    const bounds = scrollingContent ? content.getBoundingClientRect() : null;
+    const threshold = bounds ? bounds.top + bounds.height / 2 : window.innerHeight / 2;
+    let active = sections[0];
+    for (const item of sections) {
+      if (item.section.getBoundingClientRect().top <= threshold) active = item;
+    }
+    for (const link of links) {
+      if (link === active?.link) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  content?.addEventListener('scroll', updateActiveSection, { passive: true });
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  window.addEventListener('resize', updateActiveSection);
+  updateActiveSection();
 </script>
 
 <style>
   .portfolio {
     width: 100%;
-    max-width: 1200px;
     height: 100vh;
     height: 100dvh;
-    margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
     grid-template-rows: minmax(0, 1fr);
@@ -66,7 +96,7 @@ import portfolio from '../data/portfolio.json';
     display: flex;
     flex-direction: column;
     min-height: 0;
-    padding: clamp(1rem, 3vh, 2rem) 2rem;
+    padding: clamp(1rem, 3vh, 2rem) 2rem clamp(1rem, 3vh, 2rem) max(2rem, calc((100vw - 1200px) / 2 + 2rem));
   }
 
   button {
@@ -105,17 +135,32 @@ import portfolio from '../data/portfolio.json';
   }
 
   .introduction {
-    padding: clamp(.5rem, 5vh, 4rem) 0;
+    container-type: inline-size;
+    padding: clamp(.5rem, 8vh, 4rem) 0;
   }
 
   .presentation p {
     color: var(--color-text-secondary);
+    margin: 1.25rem 0 0;
+  }
+
+  .download-cv {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+
+  .download-cv:hover,
+  .download-cv:focus-visible {
+    color: var(--color-accent);
   }
 
   h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: 1.1;
-    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 15cqi, 3.25rem);
+    letter-spacing: -.035em;
+    line-height: .9;
+    margin: 0;
   }
 
   h2 {
@@ -127,23 +172,63 @@ import portfolio from '../data/portfolio.json';
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
-    margin-top: clamp(1rem, 4vh, 3rem);
+    gap: .5rem;
+    margin-top: clamp(4rem, 4vh, 3rem);
   }
 
   nav a {
+    position: relative;
+    padding: .2rem 0;
     color: var(--color-text-secondary);
     text-decoration: none;
+    transition: transform 200ms ease, color 200ms ease;
   }
 
-  nav a:hover {
+  nav a::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease;
+  }
+
+  nav a:hover,
+  nav a[aria-current='location'] {
     color: var(--color-text);
+  }
+
+  nav a[aria-current='location'] {
+    transform: translateX(.75rem);
+  }
+
+  nav a[aria-current='location']::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav a, nav a::after {
+      transition: none;
+    }
+  }
+
+  .contact-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: clamp(4rem, 4vh, 3rem);
   }
 
   .social-icons {
     display: flex;
+    align-items: center;
     gap: 1.25rem;
-    margin-top: clamp(1rem, 4vh, 3rem);
     color: var(--color-text-secondary);
   }
 
@@ -151,10 +236,50 @@ import portfolio from '../data/portfolio.json';
     color: inherit;
   }
 
+  [data-tooltip] {
+    position: relative;
+  }
+
+  [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + .5rem);
+    left: 50%;
+    z-index: 1;
+    transform: translateX(-50%);
+    padding: .25rem .5rem;
+    border: 1px solid var(--color-border);
+    border-radius: .35rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: .75rem;
+    font-weight: 400;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  [data-tooltip]:hover::after,
+  [data-tooltip]:focus-visible::after {
+    opacity: 1;
+  }
+
+  .download-cv::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+
   .content {
     min-height: 0;
     overflow-y: auto;
-    padding: 0 2rem;
+    padding: 0 max(2rem, calc((100vw - 1200px) / 2 + 2rem)) 0 2rem;
+  }
+
+  @media (min-width: 1201px) and (min-height: 501px) {
+    .portfolio {
+      grid-template-columns: calc(50% - 60px) 1fr;
+    }
   }
 
   @media (max-width: 768px), (max-height: 500px) {
@@ -168,6 +293,10 @@ import portfolio from '../data/portfolio.json';
 
     .introduction {
       padding: 4rem 0;
+    }
+
+    .presentation {
+      padding: clamp(1rem, 3vh, 2rem) 2rem;
     }
 
     .content {
