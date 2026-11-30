@@ -33,7 +33,7 @@ import portfolio from '../data/portfolio.json';
           </svg>
           </a>
         </div>
-        <a class="download-cv" href={`${import.meta.env.BASE_URL}cv.pdf`} download="abrahamalanya_cv.pdf" aria-label="Descargar CV" data-tooltip="abrahamalanya_cv">
+      <a class="download-cv" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/cv.pdf`} download="abrahamalanya_cv.pdf" aria-label="Descargar CV" data-tooltip="abrahamalanya_cv">
           <Download size={24} aria-hidden="true" />
         </a>
       </div>
