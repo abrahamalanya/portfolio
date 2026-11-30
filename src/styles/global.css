@@ -44,10 +44,17 @@
 body {
   isolation: isolate;
   margin: 0;
+  overflow-x: clip;
   background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.6;
+}
+
+@media (min-width: 769px) and (min-height: 501px) {
+  body {
+    overflow-y: clip;
+  }
 }
 
 h1, h2, h3, h4, h5, h6 {

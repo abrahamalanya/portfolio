@@ -1,0 +1,92 @@
+{
+  "introduccion": {
+    "nombre": "Abraham Alanya",
+    "profesion": "Desarrollador Web FullStack",
+    "descripcion": ["Construyo soluciones web y móviles", "adaptados a tu negocio."],
+    "redesSociales": {
+      "github": "https://github.com/abrahamalanya",
+      "linkedin": "https://www.linkedin.com/in/abrahamalanya"
+    },
+    "navegacion": [
+      { "titulo": "Sobre mí", "destino": "#sobre-mi" },
+      { "titulo": "Experiencia", "destino": "#experiencia" },
+      { "titulo": "Proyectos", "destino": "#proyectos" }
+    ]
+  },
+  "experiencia": [
+    {
+      "periodo": "Ago. 2026 — Actualmente",
+      "titulo": "Sistema de Gestión de Créditos · SERFIP, Huancayo",
+      "descripcion": "Mantenimiento e implementación de módulos en el sistema de gestión de créditos, incluyendo mejoras en la experiencia de usuario y optimización de consultas.",
+      "tecnologias": ["MySQL", "Laravel", "Blade", "TailwindCSS"]
+    },
+    {
+      "periodo": "Ago. 2026 — Oct. 2026",
+      "titulo": "Sistema ERP de Créditos · Credimas, Huancayo",
+      "descripcion": "Creación de un sistema ERP para la gestión de créditos hipotecarios, vehiculares, prendarios y diarios, incluyendo módulos de clientes, solicitudes, pagos y reportes.",
+      "tecnologias": ["MySQL", "Laravel", "React", "Expo", "TailwindCSS"]
+    },
+    {
+      "periodo": "May. 2026 — Jul. 2026",
+      "titulo": "Sistema de Créditos Diarios y Sistema de Gestión de Agua · Credimas, Huancayo",
+      "descripcion": "Mantenimiento e implementación de mejoras en el sistema como la optimización de consultas y la mejora en la experiencia de usuario.",
+      "tecnologias": ["PostgreSQL", "Next.js", "React", "Flutter", "TailwindCSS"]
+    },
+    {
+      "periodo": "Feb. 2026 — Abril. 2026",
+      "titulo": "ChatBot Whatsapp Business y CRM · Credimas, Huancayo",
+      "descripcion": "Creación de un sistema de ChatBot para Whatsapp Business y un CRM para la gestión de clientes de solicitudes de créditos hipotecarios.",
+      "tecnologias": ["MySQL", "Laravel", "Livewire", "TailwindCSS"]
+    },
+    {
+      "periodo": "Ene. 2024 — Dic. 2025",
+      "titulo": "Desarrollador web remoto · Indotech, Huancayo",
+      "descripcion": "Mantenimiento e implementación de mejoras en CRM.",
+      "tecnologias": ["MySQL", "Laravel", "Livewire", "TailwindCSS"]
+    },
+    {
+      "periodo": "Dic. 2024 — Oct. 2025",
+      "titulo": "Desarrollador web · Kotexi, Huancayo",
+      "descripcion": "Creación de un sistema de facturación.",
+      "tecnologias": ["MySQL", "Laravel", "Vue.js", "Bootstrap"]
+    },
+    {
+      "periodo": "Oct. 2023 — Dic. 2024",
+      "titulo": "Desarrollador web · Indotech, Huancayo",
+      "descripcion": "Creación de un sistema CRM.",
+      "tecnologias": ["MySQL", "Laravel", "Alpine.js", "TailwindCSS"]
+    },
+    {
+      "periodo": "Ago. 2021 — Ago. 2022",
+      "titulo": "Desarrollador web · Kayllapi, Huancayo",
+      "descripcion": "Creación y soporte de sistemas de venta.",
+      "tecnologias": ["MySQL", "Laravel", "Bootstrap"]
+    },
+    {
+      "periodo": "Jul. 2021 — Sep. 2021",
+      "titulo": "Desarrollador web · Nature Market, Huancayo",
+      "descripcion": "Implementación y soporte de un sistema de producción.",
+      "tecnologias": ["MySQL", "Laravel", "Bootstrap"]
+    },
+    {
+      "periodo": "Jul. 2020 — Jun. 2021",
+      "titulo": "Desarrollador web · Ripocc, Huancayo",
+      "descripcion": "Desarrollo web y de un sistema de control.",
+      "tecnologias": ["MySQL", "Laravel", "Bootstrap"]
+    }
+  ],
+  "sobreMi": {
+    "titulo": "Sobre mí",
+    "versionCorta": [
+      "Soy Full Stack Developer, apasionado por construir soluciones de software que transformen ideas y necesidades reales en productos funcionales. A lo largo de mi trayectoria he explorado diferentes tecnologías y participado en proyectos para empresas, emprendimientos y clientes independientes, desarrollando aplicaciones web y soluciones a medida.",
+      "Disfruto especialmente el desarrollo backend, la arquitectura de sistemas y el diseño de bases de datos, sin dejar de lado el frontend y la experiencia de usuario. Me considero autodidacta, analítico y curioso; me motiva enfrentar nuevos desafíos, aprender constantemente y construir soluciones que aporten valor."
+    ],
+    "versionPrincipal": [
+      "Soy desarrollador Full Stack y me apasiona construir software que transforme ideas y necesidades reales en soluciones funcionales.",
+      "Mi historia con la programación comenzó creando una página personal utilizando únicamente HTML y CSS. Lo que empezó como una forma de experimentar con colores, diseños y animaciones se convirtió en una curiosidad constante por descubrir cómo funcionaba el desarrollo web. A partir de ahí fui explorando JavaScript, PHP, Laravel, bases de datos y diferentes tecnologías para el desarrollo de aplicaciones web y móviles.",
+      "Desde los 23 años he trabajado en proyectos profesionales, colaborando con empresas como Kayllapi, Kotexi y Nature Market, además de desarrollar soluciones de manera independiente para clientes, emprendimientos y startups.",
+      "Disfruto especialmente participar en proyectos completos, desde la planificación y arquitectura del backend hasta el diseño de bases de datos y la construcción de interfaces. Me considero una persona autodidacta, analítica y curiosa, siempre buscando aprender nuevas tecnologías y encontrar mejores formas de resolver problemas.",
+      "Actualmente busco nuevos desafíos y oportunidades para seguir creciendo profesionalmente, aportar mis conocimientos a un equipo tecnológico y continuar construyendo soluciones de software con impacto real."
+    ]
+  }
+}

@@ -1,5 +1,8 @@
 ﻿---
 import { Moon, Sun } from '@lucide/astro';
+import AboutMe from './AboutMe.astro';
+import Experience from './Experience.astro';
+import portfolio from '../data/portfolio.json';
 ---
 
 <div class="portfolio">
@@ -9,27 +12,31 @@ import { Moon, Sun } from '@lucide/astro';
       <Moon class="icon-moon" size={20} aria-hidden="true" />
     </button>
     <div class="introduction">
-      <h1>Abraham Alanya</h1>
-      <h2>Desarrollador Web FullStack</h2>
-      <p>Construyo soluciones web y móviles <br> adaptados a tu negocio.</p>
+      <h1>{portfolio.introduccion.nombre}</h1>
+      <h2>{portfolio.introduccion.profesion}</h2>
+      <p>{portfolio.introduccion.descripcion.map((linea, indice) => <>{indice > 0 && <br />}{linea}</>)}</p>
 
       <nav aria-label="Secciones del portafolio">
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#experiencia">Experiencia</a>
-        <a href="#proyectos">Proyectos</a>
+        {portfolio.introduccion.navegacion.map((enlace) => <a href={enlace.destino}>{enlace.titulo}</a>)}
       </nav>
 
       <div class="social-icons" aria-label="Redes sociales">
-        <svg role="img" aria-label="GitHub" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <a href={portfolio.introduccion.redesSociales.github} aria-label="GitHub">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
           <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.09-1.16 3.09-1.16.62 1.55.23 2.7.12 2.98.72.79 1.15 1.8 1.15 3.03 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
         </svg>
-        <svg role="img" aria-label="LinkedIn" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        </a>
+        <a href={portfolio.introduccion.redesSociales.linkedin} aria-label="LinkedIn">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
           <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.96V9.2h2.97v9.55ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.3 10.85h-2.96V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.5V9.2h2.84v1.3h.04a3.11 3.11 0 0 1 2.8-1.54c3 0 3.56 1.97 3.56 4.53v5.26Z" />
         </svg>
+        </a>
       </div>
     </div>
   </section>
   <section class="content" aria-label="Contenido del portafolio" tabindex="0">
+    <AboutMe />
+    <Experience />
     <slot />
   </section>
 </div>
@@ -51,14 +58,15 @@ import { Moon, Sun } from '@lucide/astro';
     height: 100dvh;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
     grid-template-rows: minmax(0, 1fr);
   }
 
   .presentation {
     display: flex;
     flex-direction: column;
-    padding: 2rem;
+    min-height: 0;
+    padding: clamp(1rem, 3vh, 2rem) 2rem;
   }
 
   button {
@@ -97,7 +105,7 @@ import { Moon, Sun } from '@lucide/astro';
   }
 
   .introduction {
-    padding: clamp(1rem, 10vh, 7rem) 0;
+    padding: clamp(.5rem, 5vh, 4rem) 0;
   }
 
   .presentation p {
@@ -120,7 +128,7 @@ import { Moon, Sun } from '@lucide/astro';
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
-    margin-top: 3rem;
+    margin-top: clamp(1rem, 4vh, 3rem);
   }
 
   nav a {
@@ -135,17 +143,21 @@ import { Moon, Sun } from '@lucide/astro';
   .social-icons {
     display: flex;
     gap: 1.25rem;
-    margin-top: 3rem;
+    margin-top: clamp(1rem, 4vh, 3rem);
     color: var(--color-text-secondary);
+  }
+
+  .social-icons a {
+    color: inherit;
   }
 
   .content {
     min-height: 0;
     overflow-y: auto;
-    padding: 2rem;
+    padding: 0 2rem;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 768px), (max-height: 500px) {
     .portfolio {
       height: auto;
       min-height: 100vh;

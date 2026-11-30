@@ -1,0 +1,136 @@
+---
+import portfolio from '../data/portfolio.json';
+
+const experiencias: { periodo: string; titulo: string; descripcion: string; tecnologias: string[] }[] = portfolio.experiencia;
+---
+
+<section id="experiencia" aria-label="Experiencia">
+  {experiencias.map((experiencia) => (
+    <article class="card" tabindex="-1">
+      <span class="periodo">{experiencia.periodo}</span>
+      <div>
+        <h3>{experiencia.titulo}</h3>
+        <p>{experiencia.descripcion}</p>
+        <ul aria-label="Tecnologías">
+          {experiencia.tecnologias.map((tecnologia) => <li>{tecnologia}</li>)}
+        </ul>
+      </div>
+    </article>
+  ))}
+  <div class="controls">
+    <button type="button" data-more hidden>Ver más</button>
+    <button type="button" data-less hidden>Ver menos</button>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('#experiencia');
+  const cards = Array.from(section?.querySelectorAll<HTMLElement>('.card') ?? []);
+  const more = section?.querySelector<HTMLButtonElement>('[data-more]');
+  const less = section?.querySelector<HTMLButtonElement>('[data-less]');
+  let visible = 3;
+
+  if (more && less && cards.length > visible) {
+    cards.slice(visible).forEach((card) => { card.hidden = true; });
+    more.hidden = false;
+
+    more.addEventListener('click', () => {
+      const nextCards = cards.slice(visible, visible + 3);
+      nextCards.forEach((card) => { card.hidden = false; });
+      visible += nextCards.length;
+      more.hidden = visible >= cards.length;
+      less.hidden = false;
+      nextCards[0]?.focus();
+    });
+
+    less.addEventListener('click', () => {
+      cards.slice(3).forEach((card) => { card.hidden = true; });
+      visible = 3;
+      more.hidden = false;
+      less.hidden = true;
+      more.focus();
+    });
+  }
+</script>
+
+<style>
+  .card[hidden] {
+    display: none;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: minmax(5rem, 1fr) 3fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: .75rem;
+    transition: background-color 200ms ease;
+  }
+
+  .card:hover, .card:focus-within {
+    background: var(--color-surface);
+  }
+
+  .periodo, p {
+    color: var(--color-text-secondary);
+  }
+
+  .periodo {
+    font-size: .875rem;
+  }
+
+  h3 {
+    margin: 0;
+  }
+
+  p {
+    margin: .5rem 0 1rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    color: var(--color-accent);
+    font-size: .75rem;
+    font-weight: 600;
+  }
+
+  .controls {
+    margin: 1rem 1.5rem;
+  }
+
+  button {
+    margin-right: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-accent);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: .5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+  }
+</style>

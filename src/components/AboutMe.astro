@@ -1,0 +1,27 @@
+---
+import portfolio from '../data/portfolio.json';
+---
+
+<section id="sobre-mi" aria-label={portfolio.sobreMi.titulo}>
+  <div>
+    {portfolio.sobreMi.versionCorta.map((parrafo) => <p>{parrafo}</p>)}
+  </div>
+</section>
+
+<style>
+  section {
+    min-height: calc(100vh);
+    min-height: calc(100dvh);
+    display: flex;
+    align-items: center;
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+    color: var(--color-text-secondary);
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+</style>
